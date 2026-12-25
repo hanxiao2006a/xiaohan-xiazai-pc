@@ -6,6 +6,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: Expand-Archive -Path xiaohan-xiazai-pc-src.zip -DestinationPath . -Force
+        shell: pwsh
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pyinstaller
